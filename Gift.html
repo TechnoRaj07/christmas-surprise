@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 A Small Christmas Surprise 🎁</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+        background: linear-gradient(#0f2027, #203a43, #2c5364);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.1);
+        border-radius: 20px;
+        padding: 30px;
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+        box-shadow: 0 0 30px rgba(255,255,255,0.2);
+        animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.7); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .emoji {
+        font-size: 80px;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.6;
+        min-height: 90px; /* space for typing */
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        background: #ff4d4d;
+        color: white;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff1a1a;
+        transform: scale(1.05);
+    }
+
+    .snow {
+        position: fixed;
+        top: -10px;
+        color: white;
+        font-size: 14px;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <div class="emoji">🎅</div>
+    <h1>Ho Ho Ho!</h1>
+    <p id="text"></p>
+    <button onclick="nextStep()">Next 🎄</button>
+</div>
+
+<script>
+let step = 0;
+const name = "Srijita";
+
+/* Typing Effect */
+function typeText(element, text, speed = 35) {
+    element.innerHTML = "";
+    let i = 0;
+    const typing = setInterval(() => {
+        element.innerHTML += text.charAt(i);
+        i++;
+        if (i === text.length) clearInterval(typing);
+    }, speed);
+}
+
+/* Initial text */
+typeText(
+    document.getElementById("text"),
+    "Someone special asked me to deliver a small Christmas surprise…"
+);
+
+function nextStep() {
+    const card = document.getElementById("card");
+
+    if (step === 0) {
+        card.innerHTML = `
+            <div class="emoji">❄️</div>
+            <h1>It’s Christmas Time!</h1>
+            <p id="text"></p>
+            <button onclick="nextStep()">Next 🎁</button>
+        `;
+        typeText(
+            document.getElementById("text"),
+            "Snow is falling, lights are glowing,\nand someone thought you deserved\na tiny moment of happiness today ✨"
+        );
+    }
+
+    else if (step === 1) {
+        card.innerHTML = `
+            <div class="emoji">🎄</div>
+            <h1>Just a Warm Thought</h1>
+            <p id="text"></p>
+            <button onclick="nextStep()">Open Surprise 🧸</button>
+        `;
+        typeText(
+            document.getElementById("text"),
+            "This is not anything serious,\njust a soft smile wrapped in Christmas vibes 🌟\nBecause small surprises make days brighter."
+        );
+    }
+
+    else if (step === 2) {
+        card.innerHTML = `
+            <div class="emoji">🧸</div>
+            <h1>A Teddy for You!</h1>
+            <p id="text"></p>
+            <button onclick="nextStep()">One Last Thing ✨</button>
+        `;
+        typeText(
+            document.getElementById("text"),
+            "Hey " + name + ",\nthis teddy carries comfort, warmth,\nand a silent wish for your happiness 💫\n\n🎄 Merry Christmas 2025 🎄"
+        );
+    }
+
+    else {
+        card.innerHTML = `
+            <div class="emoji">🎁</div>
+            <h1>That’s All 😊</h1>
+            <p id="text"></p>
+        `;
+        typeText(
+            document.getElementById("text"),
+            "No big words.\nNo meanings to decode.\n\nJust a cute Christmas teddy,\nsent by your best friend 🌸"
+        );
+    }
+
+    step++;
+}
+
+/* Snow Effect */
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄️";
+    snow.style.left = Math.random() * window.innerWidth + "px";
+    snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    snow.style.opacity = Math.random();
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 5000);
+}
+
+setInterval(createSnow, 200);
+</script>
+
+</body>
+</html>
